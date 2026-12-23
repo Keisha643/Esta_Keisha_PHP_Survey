@@ -2,11 +2,11 @@
 
 session_start();
 
-// if (array_key_exists('errors', $_SESSION)) {
-//     $errors = $_SESSION['errors'];
-// } else {
-//     $errors = [];
-// }
+if (array_key_exists('errors', $_SESSION)) {
+    $errors = $_SESSION['errors'];
+} else {
+    $errors = [];
+};
 
 // It retrieves validation errors and previous answers.
 $errors = $_SESSION['errors'] ?? [];
@@ -23,6 +23,70 @@ unset(
     $_SESSION['success'],
     $_SESSION['formMessage']
 );
+
+// It helps escape submitted values before displaying them.
+function escape($value)
+{
+    return htmlspecialchars(
+        (string) $value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
+
+// This retrieves previous answers.
+function oldValue($field)
+{
+    global $old;
+
+    $value = $old[$field] ?? '';
+
+    return escape(is_string($value) ? $value : '');
+}
+
+// This preserves selected checkboxes.
+function isChecked($field, $value)
+{
+    global $old;
+
+    $selected = $old[$field] ?? [];
+
+    return is_array($selected) && in_array($value, $selected, true)
+        ? 'checked'
+        : '';
+}
+
+// This preserves selected radio buttons.
+function isSelected($field, $value)
+{
+    global $old;
+
+    return ($old[$field] ?? '') === $value
+        ? 'checked'
+        : '';
+}
+
+// It displays errors beneath individual questions.
+function showError($field)
+{
+    global $errors;
+
+    if (isset($errors[$field])) {
+        echo '<p class="error-message" id="' . escape($field) . '-error">';
+        echo escape($errors[$field]);
+        echo '</p>';
+    }
+}
+
+// It adds accessibility attributes to invalid fields.
+function errorAttributes($field)
+{
+    global $errors;
+
+    if (isset($errors[$field])) {
+        echo 'aria-invalid="true" aria-describedby="' . escape($field) . '-error"';
+    }
+}
 
 
 // $firstName = trim($_POST['firstName'] ?? '');
@@ -56,7 +120,7 @@ unset(
         <section class="survey-section" aria-labelledby="survey-heading">
             <h2>Meet These Adorable Creatures!</h2>
             <p class="survey-introduction">Before that, tell us a little about yourself and the type of pet you're hoping to adopt.</p>
-            <form action="" method="POST">
+            <form action="includes/process_adoption_form.php" method="POST">
                 <?php if (count($errors) > 0): ?>
                     <?php foreach ($errors as $error): ?>
                         <span style="color: red"><?php echo $error; ?></span>
@@ -67,72 +131,132 @@ unset(
                 <!-- SECTION 1: SHORT-TEXT QUESTIONS -->
                 <div class="form-group">
                     <label for="firstName">What is your First Name?</label>
-                    <input id="firstName" name="firstName" type="text" required>
+                    <input id="firstName" name="firstName" type="text" minlength="10" maxlength="20" value="<?php echo oldValue('firstName'); ?>" required <?php errorAttributes('firstName'); ?>>
+
+                    <?php showError('firstName'); ?>
                 </div>
 
                 <div>
                     <label for="lastName">What is your Last Name?</label>
-                    <input id="lastName" name="lastName" type="text" required>
-                </div>
+                    <input id="lastName" name="lastName" type="text" required minlength="10" maxlength="20" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
 
-                <div>
-                    <label for="phone">What is your Phone Number?</label>
-                    <input id="phone" name="phone" type="tel">
-                </div>
-
-                <div>
-                    <label for="city">What City do you currently live in?</label>
-                    <input id="city" name="city" type="text">
+                    <?php showError('lastName'); ?>
                 </div>
 
                 <div>
                     <label for="email">What is your Email Address?</label>
-                    <input id="email" name="email" type="email">
+                    <input id="email" name="email" type="email" minlength="50" maxlength="100" value="<?php echo oldValue('email'); ?>" required <?php errorAttributes('email'); ?>>
+
+                    <?php showError('email'); ?>
                 </div>
 
                 <div>
-                    <label for="occupation">What is your Favourite Animal?</label>
-                    <input id="companion" name="companion" type="text">
+                    <label for="country">What Country do you currently live in?</label>
+                    <input id="country" name="country" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('country'); ?>" required <?php errorAttributes('country'); ?>>
+
+                    <?php showError('country'); ?>
+                </div>
+
+                <div>
+                    <label for="city">In which City do you live in?</label>
+                    <input id="city" name="city" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('city'); ?>" required <?php errorAttributes('city'); ?>>
+
+                    <?php showError('city'); ?>
+                </div>
+
+                <div>
+                    <label for="occupation">What is your Occupation?</label>
+                    <input id="occupation" name="occupation" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('occupation'); ?>" <?php errorAttributes('occupation'); ?>>
+
+                    <?php showError('occupation'); ?>
                 </div>
 
 
                 <!-- SECTION 2: MULTIPLE CHOICE QUESTIONS -->
-                <section>
-                    <div>
+                <section class="multiple-choice">
+                    <div class="sect2-heading">
                         <h2>Pet Preferences</h2>
                         <p>Tell us more about the companion you're looking for.</p>
                     </div>
 
-                    <div>
-                        <h4>1. What type of animal do you prefer as a companion?</h4>
-                        <ul>
-                            <li>Hamster</li>
-                            <li>Fish</li>
-                            <li>Bird</li>
-                            <li>Dog</li>
-                            <li>Cat</li>
-                            <li>Turtle</li>
-                            <li>Other</li>
-                        </ul>
+                    <div class="checkboxes">
+                        <fieldset class="section2">
+                            <h4>1. What type of animal do you prefer as a companion?</h4>
+
+                            <?php $petTypes = [
+                                'Hamster',
+                                'Fish',
+                                'Bird',
+                                'Dog',
+                                'Cat',
+                                'Turtle',
+                                'Other'
+                            ];
+                            ?>
+
+                            <?php foreach ($petTypes as $index => $pet): ?>
+
+                                <div class="checkbox-options">
+                                    <input type="checkbox" id="petType<?php echo $index; ?>" name="petTypes[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petTypes', $pet); ?>
+                                        <label for="petType<?php echo $index; ?>">
+                                    <?php echo escape($pet); ?>
+                                    </label>
+                                </div>
+
+                            <?php endforeach; ?>
+                            <?php showError('petTypes'); ?>
+                        </fieldset>
                     </div>
 
-                    <div>
-                        <h4>2. What qualities are you looking for in a pet?</h4>
-                        <ul>
-                            <li>Playful</li>
-                            <li>Calm</li>
-                            <li>Affectionate</li>
-                            <li>Independent</li>
-                        </ul>
+                    <div class="checkboxes">
+                        <fieldset class="section2">
+                            <h4>2. What qualities are you looking for in a pet?</h4>
+
+                            <?php $petQualities = [
+                                'Playful',
+                                'Calm',
+                                'Affectionate',
+                                'Independent'
+                            ];
+                            ?>
+
+                            <?php foreach ($petQualities as $index => $pet): ?>
+                                <div class="checkbox-options">
+                                    <input type="checkbox" id="petQuality<?php echo $index; ?>" name="petQualities[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petQualities', $pet); ?>
+                                        <label for="petQuality<?php echo $index; ?>">
+                                    <?php echo escape($pet); ?>
+                                    </label>
+                                </div>
+
+                            <?php endforeach; ?>
+                            <?php showError('petQualities'); ?>
+                        </fieldset>
                     </div>
 
-                    <div>
-                        <h4>How many companions are you looking to adopt?</h4>
-                        <ul>
-                            <li>One</li>
-                            <li>Two</li>
-                            <li>Three</li>
-                        </ul>
+                    <div class="checkboxes">
+                        <fieldset>
+                            <h4>3. How many companions are you looking to adopt?</h4>
+
+                            <?php $petAdopt = [
+                                'One',
+                                'Two',
+                                'Three'
+                            ];
+                            ?>
+
+                            <?php foreach ($petAdopt as $index => $pet): ?>
+
+                                <div class="checkbox-options">
+                                    <input type="checkbox" id="petAdopt<?php echo $index; ?>" name="petAdopt[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petAdopt', $pet); ?>
+                                        <label for="petAdopt<?php echo $index; ?>">
+                                    <?php echo escape($pet); ?>
+                                    </label>
+                                </div>
+
+                            <?php endforeach; ?>
+                            <?php showError('petAdopt'); ?>
+
+                        </fieldset>
                     </div>
                 </section>
 
@@ -196,15 +320,19 @@ unset(
                 <!-- SECTION 5: ATYPICAL FIELDS -->
                 <section>
                     <div>
-                        <h4>When are you available to set a meeting with your future pet companion?</h4>
+                        <h2>Lastly, these last few questions will help us analyze the results of the survey.</h2>
                     </div>
 
                     <div>
-                        <h4>What is your telephone number?</h4>
+                        <h3>When are you available to set a meeting with your future pet companion?</h3>
                     </div>
 
                     <div>
-                        <h4>Do you have a preferred colour for fur, coat, feather, etc.?</h4>
+                        <h3>What is your telephone number?</h3>
+                    </div>
+
+                    <div>
+                        <h3>Do you have a preferred colour for fur, coat, feather, etc.?</h3>
                     </div>
                 </section>
 
