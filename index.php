@@ -44,28 +44,6 @@ function oldValue($field)
     return escape(is_string($value) ? $value : '');
 }
 
-// This preserves selected checkboxes.
-function isChecked($field, $value)
-{
-    global $old;
-
-    $selected = $old[$field] ?? [];
-
-    return is_array($selected) && in_array($value, $selected, true)
-        ? 'checked'
-        : '';
-}
-
-// This preserves selected radio buttons.
-function isSelected($field, $value)
-{
-    global $old;
-
-    return ($old[$field] ?? '') === $value
-        ? 'checked'
-        : '';
-}
-
 // It displays errors beneath individual questions.
 function showError($field)
 {
@@ -87,16 +65,6 @@ function errorAttributes($field)
         echo 'aria-invalid="true" aria-describedby="' . escape($field) . '-error"';
     }
 }
-
-
-// $firstName = trim($_POST['firstName'] ?? '');
-
-// if ($firstName === '') {
-//     $errors['firstName'] = 'First name is required.';
-// } elseif (strlen($firstName) < 2) {
-//     $errors['firstName'] = 'First name must contain at least 5 characters.';
-// }
-
 
 ?>
 <!DOCTYPE html>
@@ -129,7 +97,7 @@ function errorAttributes($field)
 
 
                 <!-- SECTION 1: SHORT-TEXT QUESTIONS -->
-                <div class="form-group">
+                <div class="short-text">
                     <label for="firstName">What is your First Name?</label>
                     <input id="firstName" name="firstName" type="text" minlength="10" maxlength="20" value="<?php echo oldValue('firstName'); ?>" required <?php errorAttributes('firstName'); ?>>
 
@@ -183,156 +151,155 @@ function errorAttributes($field)
                         <fieldset class="section2">
                             <h4>1. What type of animal do you prefer as a companion?</h4>
 
-                            <?php $petTypes = [
-                                'Hamster',
-                                'Fish',
-                                'Bird',
-                                'Dog',
-                                'Cat',
-                                'Turtle',
-                                'Other'
-                            ];
-                            ?>
+                            <div class="checkbox-options">
+                                <input type="checkbox" id="pet1" name="pet1" value="1">
+                                <label for="pet1">Hamster</label>
 
-                            <?php foreach ($petTypes as $index => $pet): ?>
+                                <input type="checkbox" id="pet2" name="pet2" value="2">
+                                <label for="pet2">Fish</label>
 
-                                <div class="checkbox-options">
-                                    <input type="checkbox" id="petType<?php echo $index; ?>" name="petTypes[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petTypes', $pet); ?>
-                                        <label for="petType<?php echo $index; ?>">
-                                    <?php echo escape($pet); ?>
-                                    </label>
-                                </div>
+                                <input type="checkbox" id="pet3" name="pet3" value="3">
+                                <label for="pet3">Bird</label>
 
-                            <?php endforeach; ?>
-                            <?php showError('petTypes'); ?>
+                                <input type="checkbox" id="pet4" name="pet4" value="4">
+                                <label for="pet4">Dog</label>
+
+                                <input type="checkbox" id="pet5" name="pet5" value="5">
+                                <label for="pet5">Cat</label>
+
+                                <input type="checkbox" id="pet6" name="pet6" value="6">
+                                <label for="pet6">Turtle</label>
+                            </div>
                         </fieldset>
                     </div>
 
                     <div class="checkboxes">
                         <fieldset class="section2">
                             <h4>2. What qualities are you looking for in a pet?</h4>
+                            <div class="checkboxes-options">
+                                <input type="checkbox" id="pet_quality1" name="pet_quality1" value="1">
+                                <label for="pet_quality1">Playful</label>
 
-                            <?php $petQualities = [
-                                'Playful',
-                                'Calm',
-                                'Affectionate',
-                                'Independent'
-                            ];
-                            ?>
+                                <input type="checkbox" id="pet_quality2" name="pet_quality2" value="2">
+                                <label for="pet_quality2">Calm</label>
 
-                            <?php foreach ($petQualities as $index => $pet): ?>
-                                <div class="checkbox-options">
-                                    <input type="checkbox" id="petQuality<?php echo $index; ?>" name="petQualities[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petQualities', $pet); ?>
-                                        <label for="petQuality<?php echo $index; ?>">
-                                    <?php echo escape($pet); ?>
-                                    </label>
-                                </div>
+                                <input type="checkbox" id="pet_quality3" name="pet_quality3" value="3">
+                                <label for="pet_quality3">Affectionate</label>
 
-                            <?php endforeach; ?>
-                            <?php showError('petQualities'); ?>
+                                <input type="checkbox" id="pet_quality4" name="pet_quality4" value="4">
+                                <label for="pet_quality4">Independent</label>
+                            </div>
                         </fieldset>
                     </div>
 
                     <div class="checkboxes">
                         <fieldset>
                             <h4>3. How many companions are you looking to adopt?</h4>
-
-                            <?php $petAdopt = [
-                                'One',
-                                'Two',
-                                'Three'
-                            ];
-                            ?>
-
-                            <?php foreach ($petAdopt as $index => $pet): ?>
-
                                 <div class="checkbox-options">
-                                    <input type="checkbox" id="petAdopt<?php echo $index; ?>" name="petAdopt[]" value="<?php echo escape($pet); ?>" <?php echo isChecked('petAdopt', $pet); ?>
-                                        <label for="petAdopt<?php echo $index; ?>">
-                                    <?php echo escape($pet); ?>
-                                    </label>
+                                    <input type="checkbox" id="pet_adopt1" name="pet_adopt1" value="1">
+                                    <label for="pet_adopt1">One</label>
+
+                                    <input type="checkbox" id="pet_adopt2" name="pet_adopt2" value="2">
+                                    <label for="pet_adopt2">Two</label>
+
+                                    <input type="checkbox" id="pet_adopt3" name="pet_adopt3" value="3">
+                                    <label for="pet_adopt3">Three</label>
                                 </div>
-
-                            <?php endforeach; ?>
-                            <?php showError('petAdopt'); ?>
-
                         </fieldset>
                     </div>
                 </section>
 
 
                 <!-- SECTION 3: LONG FORMAT QUESTIONS -->
-                <section>
-                    <div>
-                        <h3>Why would you like to adopt?</h3>
+                <section class="long-format">
+                    <div class="sect3-heading">
+                        <h2>Adoption Experience</h2>
+                        <p>Tell us about your reasons for adopting and your experience caring for animals.</p>
                     </div>
 
-                    <div>
-                        <h3>Have you ever had a pet companion before? If yes, describe your experience with your previous pet companion.</h3>
-                        <ul>
-                            <li>No</li>
-                            <li>Yes</li>
-                        </ul>
+                    <div class="long-questions">
+                            <label for="why_adopt">Why would you like to adopt?</label>
+
+                        <textarea id="why_adopt" name="why_adopt"></textarea>
+                    </div>
+
+                    <div class="long-questions">
+                            <label for="prev_exp">What was your experience with your previous pet or animal that made you want to get a pet?</label>
+
+                        <textarea id="prev_exp" name="prev_exp"></textarea>
                     </div>
                 </section>
 
 
                 <!-- SECTION 4: SINGLE-SELECT QUESTIONS -->
-                <section>
-                    <div>
-                        <h4>1. How much time can you spend with your pet daily?</h4>
-                        <ul>
-                            <li>2-4 hours daily</li>
-                            <li>3-6 hours daily</li>
-                            <li>4-8 hours daily</li>
-                            <li>Other</li>
-                        </ul>
+                <section class="single-select">
+                    <div class="sect4-heading">
+                        <h2>Adoption Readiness</h2>
+                        <p>These questions help us understand your lifestyle and preparedness for adopting a pet companion.</p>
+                    </div>
+                        
+                    <div class="multi-answer">
+                        <label for="pet_time">1. How much time can you spend with your pet daily?</label>
+                        <select id="pet_time" name="pet_time">
+                            <option></option>
+                            <option>2-4 hours daily</option>
+                            <option>3-6 hours daily</option>
+                            <option>4-8 hours daily</option>
+                            <option>10-14 hours daily</option>
+                            <option>Other</option>
+                        </select>
                     </div>
 
-                    <div>
-                        <h4>2. What size of pet would you prefer?</h4>
-                        <ul>
-                            <li>Small</li>
-                            <li>Medium</li>
-                            <li>Large</li>
-                        </ul>
+                    <div class="multi-answer">
+                        <label for="pet_size">2. What size of pet would you prefer?</label>
+                        <select id="pet_size" name="pet_size">
+                            <option></option>
+                            <option>Small</option>
+                            <option>Medium</option>
+                            <option>Large</option>
+                        </select>
                     </div>
 
-                    <div>
-                        <h4>3. Are you financially prepared for veterinary expenses?</h4>
-                        <ul>
-                            <li>Yes</li>
-                            <li>No</li>
-                        </ul>
+                    <div class="multi-answer">
+                        <label for="pet_finance">3. Are you financially prepared for veterinary expenses?</label>
+                        <select id="pet_finance" name="pet_finance">
+                            <option></option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
                     </div>
 
-                    <div>
-                        <h4>4. Do you live in a apartment/suite/building that allows pets?</h4>
-                        <ul>
-                            <li>Yes, I live in an apartment/suite/building that allows pets.</li>
-                            <li>No, I live in an apartment/suite/building that does not allow pets.</li>
-                            <li>Other</li>
-                        </ul>
+                    <div class="multi-answer">
+                        <label for="pet_apt">4. Do you live in a apartment/suite/building that allows pets?</label>
+                        <select>
+                            <option></option>
+                            <option>Yes, I live in an apartment/suite/building that allows pets.</option>
+                            <option>No, I live in an apartment/suite/building that does not allow pets.</option>
+                        </select>
                     </div>
                 </section>
 
 
                 <!-- SECTION 5: ATYPICAL FIELDS -->
-                <section>
-                    <div>
-                        <h2>Lastly, these last few questions will help us analyze the results of the survey.</h2>
+                <section class="atypical-fields">
+                    <div class="sect5-heading">
+                        <h2>Additional Information</h2>
+                        <p>Lastly, these last few questions will help us analyze the results of the survey.</p>
                     </div>
 
-                    <div>
-                        <h3>When are you available to set a meeting with your future pet companion?</h3>
+                    <div class="form-group">
+                        <label for="meeting_date">1. When are you available to set a meeting with your future pet companion?</label>
+                        <input type="date" id="meeting_date" name="meeting_date" required>
                     </div>
 
-                    <div>
-                        <h3>What is your telephone number?</h3>
+                    <div class="form-group">
+                        <label for="phone">2. What is your telephone number?</label>
+                        <input type="tel" id="phone" name="phone" placeholder="888-888-8888" required>
                     </div>
 
-                    <div>
-                        <h3>Do you have a preferred colour for fur, coat, feather, etc.?</h3>
+                    <div class="form-group">
+                        <label for="pet_color">3. Do you have a preferred colour for fur, coat, feather, etc.?</label>
+                        <input type="color" id="pet_color" name="pet_color" value="#333" required>
                     </div>
                 </section>
 
@@ -340,7 +307,6 @@ function errorAttributes($field)
             </form>
         </section>
     </main>
-
 
     <script src="main.js>
     </body>
