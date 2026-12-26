@@ -88,7 +88,7 @@ function errorAttributes($field)
         <section class="survey-section" aria-labelledby="survey-heading">
             <h2>Meet These Adorable Creatures!</h2>
             <p class="survey-introduction">Before that, tell us a little about yourself and the type of pet you're hoping to adopt.</p>
-            <form action="includes/process_adoption_form.php" method="POST">
+            <form action="includes/scripts/process_adoption_form.php" method="POST">
                 <?php if (count($errors) > 0): ?>
                     <?php foreach ($errors as $error): ?>
                         <span style="color: red"><?php echo $error; ?></span>
@@ -99,42 +99,42 @@ function errorAttributes($field)
                 <!-- SECTION 1: SHORT-TEXT QUESTIONS -->
                 <div class="short-text">
                     <label for="firstName">What is your First Name?</label>
-                    <input id="firstName" name="firstName" type="text" minlength="10" maxlength="20" value="<?php echo oldValue('firstName'); ?>" required <?php errorAttributes('firstName'); ?>>
+                    <input id="firstName" name="firstName" type="text" minlength="3" maxlength="15" value="<?php echo oldValue('firstName'); ?>" required <?php errorAttributes('firstName'); ?>>
 
                     <?php showError('firstName'); ?>
                 </div>
 
                 <div>
                     <label for="lastName">What is your Last Name?</label>
-                    <input id="lastName" name="lastName" type="text" required minlength="10" maxlength="20" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
+                    <input id="lastName" name="lastName" type="text" required minlength="3" maxlength="15" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
 
                     <?php showError('lastName'); ?>
                 </div>
 
                 <div>
                     <label for="email">What is your Email Address?</label>
-                    <input id="email" name="email" type="email" minlength="50" maxlength="100" value="<?php echo oldValue('email'); ?>" required <?php errorAttributes('email'); ?>>
+                    <input id="email" name="email" type="email" minlength="5" maxlength="100" value="<?php echo oldValue('email'); ?>" required <?php errorAttributes('email'); ?>>
 
                     <?php showError('email'); ?>
                 </div>
 
                 <div>
                     <label for="country">What Country do you currently live in?</label>
-                    <input id="country" name="country" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('country'); ?>" required <?php errorAttributes('country'); ?>>
+                    <input id="country" name="country" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('country'); ?>" required <?php errorAttributes('country'); ?>>
 
                     <?php showError('country'); ?>
                 </div>
 
                 <div>
                     <label for="city">In which City do you live in?</label>
-                    <input id="city" name="city" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('city'); ?>" required <?php errorAttributes('city'); ?>>
+                    <input id="city" name="city" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('city'); ?>" required <?php errorAttributes('city'); ?>>
 
                     <?php showError('city'); ?>
                 </div>
 
                 <div>
                     <label for="occupation">What is your Occupation?</label>
-                    <input id="occupation" name="occupation" type="text" minlength="50" maxlength="100" value="<?php echo oldValue('occupation'); ?>" <?php errorAttributes('occupation'); ?>>
+                    <input id="occupation" name="occupation" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('occupation'); ?>" required <?php errorAttributes('occupation'); ?>>
 
                     <?php showError('occupation'); ?>
                 </div>
@@ -220,13 +220,13 @@ function errorAttributes($field)
                     <div class="long-questions">
                             <label for="why_adopt">Why would you like to adopt?</label>
 
-                        <textarea id="why_adopt" name="why_adopt"></textarea>
+                        <textarea id="why_adopt" name="why_adopt" required></textarea>
                     </div>
 
                     <div class="long-questions">
                             <label for="prev_exp">What was your experience with your previous pet or animal that made you want to get a pet?</label>
 
-                        <textarea id="prev_exp" name="prev_exp"></textarea>
+                        <textarea id="prev_exp" name="prev_exp" required></textarea>
                     </div>
                 </section>
 
@@ -240,7 +240,7 @@ function errorAttributes($field)
                         
                     <div class="multi-answer">
                         <label for="pet_time">1. How much time can you spend with your pet daily?</label>
-                        <select id="pet_time" name="pet_time">
+                        <select id="pet_time" name="pet_time" required>
                             <option></option>
                             <option>2-4 hours daily</option>
                             <option>3-6 hours daily</option>
@@ -252,7 +252,7 @@ function errorAttributes($field)
 
                     <div class="multi-answer">
                         <label for="pet_size">2. What size of pet would you prefer?</label>
-                        <select id="pet_size" name="pet_size">
+                        <select id="pet_size" name="pet_size" required>
                             <option></option>
                             <option>Small</option>
                             <option>Medium</option>
@@ -262,7 +262,7 @@ function errorAttributes($field)
 
                     <div class="multi-answer">
                         <label for="pet_finance">3. Are you financially prepared for veterinary expenses?</label>
-                        <select id="pet_finance" name="pet_finance">
+                        <select id="pet_finance" name="pet_finance" required>
                             <option></option>
                             <option>Yes</option>
                             <option>No</option>
@@ -271,7 +271,7 @@ function errorAttributes($field)
 
                     <div class="multi-answer">
                         <label for="pet_apt">4. Do you live in a apartment/suite/building that allows pets?</label>
-                        <select>
+                        <select id="pet_apt" name="pet_apt" required>
                             <option></option>
                             <option>Yes, I live in an apartment/suite/building that allows pets.</option>
                             <option>No, I live in an apartment/suite/building that does not allow pets.</option>
@@ -308,6 +308,6 @@ function errorAttributes($field)
         </section>
     </main>
 
-    <script src="main.js>
+    <script src="main.js></script>
     </body>
 </html>
