@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f9f6f0;
+    color: #292929;
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+header {
+    background: linear-gradient(
+        135deg,
+        #315c45,
+        #234332
+    );
+    color: white;
+    text-align: center;
+    padding: 70px 20px 100px;
+}
+
+header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+main {
+    width: 100%;
+    padding: 0 20px 80px;
+}
+
+.survey-section {
+    max-width: 1000px;
+    margin: -55px auto 0;
+    background-color: white;
+    border-radius: 20px;
+    padding: 45px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    position: relative;
+}
+
+.survey-section h2 {
+    color: #315c45;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.survey-introduction {
+    color: #626b65;
+    font-size: 1rem;
+    margin-bottom: 35px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+form, div,
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #292929;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d7dfd5;
+    border-radius: 12px;
+    background-color: white;
+    color: #292929;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input:hover, select:hover, textarea:hover {
+    border-color: #a8c3a0;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #315c45;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #777e78;
+}
+
+.multiple-choice, .long-format, .single-select, .atypical-fields {
+    padding-top: 35px;
+    border-top: 2px solid #d7dfd5;
+}
+
+.sect2-heading, .sect3-heading, .sect4-heading, .sect5-heading {
+    margin-bottom: 25px;
+}
+ .section2 h2 {
+    font-size: 1.65rem;
+    color: #315c45;
+    margin-bottom: 8px;
+}
+
+.section2 p {
+    color: #626b65;
+}
+
+.short-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.multiple-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.checkboxes {
+    background-color: #f8faf7;
+    border: 1px solid #d7dfd5;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.checkboxes fieldset {
+    border: none;
+    min-width: 0;
+}
+
+.checkboxes h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #315c45;
+    margin-bottom: 15px;
+}
+
+.checkboxes-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #315c45;
+    cursor: pointer;
+}
+
+.checkboxes-options label {
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.long-format {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.long-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.long-questions label {
+    font-weight: 600;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.single-select {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.multi-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+select {
+    cursor: pointer;
+    appearance: auto;
+    background-color: white;
+}
+
+.atypical-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input[type="date"], input[type="tel"] {
+    min-height: 48px;
+}
+
+input[type="color"] {
+    width: 100px;
+    height: 55px;
+    padding: 5px;
+    cursor: pointer;
+    border: 1px solid #d7dfd5;
+    border-radius: 10px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    background-color: #315c45;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 17px 25px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #234332;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(49, 92, 69, 0.2);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #ed0505;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border: 2px solid #ed0505;
+    background-color: #fff8f7;
+}
+
+.form-message {
+    padding: 18px 20px;
+    background-color: #fff1f0;
+    border: 1px solid #f2b8b5;
+    border-left: 4px solid #ed0505;
+    border-radius: 12px;
+    color: #8d2118;
+}
+
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 55px 20px 85px;
+    }
+
+    .survey-section {
+        padding: 30px;
+        margin-top: -45px;
+    }
+
+    .survey-section > h2 {
+        font-size: 1.7rem;
+    }
+
+    .section2 h2 {
+        font-size: 1.4rem;
+    }
+
+    .checkboxes {
+        padding: 18px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    header {
+        padding: 45px 15px 75px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        padding: 0 12px 50px;
+    }
+
+    .survey-section {
+        padding: 22px 18px;
+        border-radius: 15px;
+        margin-top: -35px;
+    }
+
+    .survey-section h2 {
+        font-size: 1.45rem;
+    }
+
+    .survey-introduction {
+        font-size: 0.9rem;
+    }
+
+    form {
+        gap: 25px;
+    }
+
+    input, select, textarea {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .checkboxes {
+        padding: 15px;
+    }
+
+    .checkboxes-options {
+        gap: 12px;
+    }
+
+    textarea {
+        min-height: 130px;
+    }
+
+    button[type="submit"] {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}

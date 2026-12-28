@@ -74,7 +74,7 @@ function errorAttributes($field)
     <title>Pet Adoption</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="main.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
 </head>
 
 
@@ -151,7 +151,7 @@ function errorAttributes($field)
                         <fieldset class="section2">
                             <h4>1. What type of animal do you prefer as a companion?</h4>
 
-                            <div class="checkbox-options">
+                            <div class="checkboxes-options">
                                 <input type="checkbox" id="pet1" name="pet1" value="1">
                                 <label for="pet1">Hamster</label>
 
@@ -195,7 +195,7 @@ function errorAttributes($field)
                     <div class="checkboxes">
                         <fieldset>
                             <h4>3. How many companions are you looking to adopt?</h4>
-                                <div class="checkbox-options">
+                                <div class="checkboxes-options">
                                     <input type="checkbox" id="pet_adopt1" name="pet_adopt1" value="1">
                                     <label for="pet_adopt1">One</label>
 
