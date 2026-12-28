@@ -2,12 +2,6 @@
 
 session_start();
 
-if (array_key_exists('errors', $_SESSION)) {
-    $errors = $_SESSION['errors'];
-} else {
-    $errors = [];
-};
-
 // It retrieves validation errors and previous answers.
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
@@ -74,6 +68,7 @@ function errorAttributes($field)
     <title>Pet Adoption</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/grid.css">
     <link rel="stylesheet" type="text/css" href="css/main.css">
 </head>
 
@@ -84,15 +79,15 @@ function errorAttributes($field)
     </header>
 
 
-    <main>
-        <section class="survey-section" aria-labelledby="survey-heading">
-            <h2>Meet These Adorable Creatures!</h2>
+    <main class="grid-con">
+        <section class="survey-section col-span-full m-col-start-2 m-col-end-12" aria-labelledby="survey-heading">
+            <h2 id="survey-heading">Meet These Adorable Creatures!</h2>
             <p class="survey-introduction">Before that, tell us a little about yourself and the type of pet you're hoping to adopt.</p>
             <form action="includes/scripts/process_adoption_form.php" method="POST">
-                <?php if (count($errors) > 0): ?>
-                    <?php foreach ($errors as $error): ?>
-                        <span style="color: red"><?php echo $error; ?></span>
-                    <?php endforeach; ?>
+                <?php if (!empty($errors)): ?>
+                    <div class="form-message" role="alert">
+                        <p>Please correct the highlighted fields before submitting.</p>
+                    </div>
                 <?php endif; ?>
 
 
@@ -104,35 +99,34 @@ function errorAttributes($field)
                     <?php showError('firstName'); ?>
                 </div>
 
-                <div>
+                <div class="short-text">
                     <label for="lastName">What is your Last Name?</label>
-                    <input id="lastName" name="lastName" type="text" required minlength="3" maxlength="15" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
+                    <input id="lastName" name="lastName" type="text" minlength="3" maxlength="15" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
 
                     <?php showError('lastName'); ?>
                 </div>
 
-                <div>
+                <div class="short-text">
                     <label for="email">What is your Email Address?</label>
                     <input id="email" name="email" type="email" minlength="5" maxlength="100" value="<?php echo oldValue('email'); ?>" required <?php errorAttributes('email'); ?>>
 
                     <?php showError('email'); ?>
                 </div>
 
-                <div>
+                <div class="short-text">
                     <label for="country">What Country do you currently live in?</label>
                     <input id="country" name="country" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('country'); ?>" required <?php errorAttributes('country'); ?>>
 
                     <?php showError('country'); ?>
                 </div>
 
-                <div>
+                <div class="short-text">
                     <label for="city">In which City do you live in?</label>
                     <input id="city" name="city" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('city'); ?>" required <?php errorAttributes('city'); ?>>
 
-                    <?php showError('city'); ?>
                 </div>
 
-                <div>
+                <div class="short-text">
                     <label for="occupation">What is your Occupation?</label>
                     <input id="occupation" name="occupation" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('occupation'); ?>" required <?php errorAttributes('occupation'); ?>>
 
@@ -149,7 +143,7 @@ function errorAttributes($field)
 
                     <div class="checkboxes">
                         <fieldset class="section2">
-                            <h4>1. What type of animal do you prefer as a companion?</h4>
+                            <legend>1. What type of animal do you prefer as a companion?</legend>
 
                             <div class="checkboxes-options">
                                 <input type="checkbox" id="pet1" name="pet1" value="1">
@@ -175,7 +169,7 @@ function errorAttributes($field)
 
                     <div class="checkboxes">
                         <fieldset class="section2">
-                            <h4>2. What qualities are you looking for in a pet?</h4>
+                            <legend>2. What qualities are you looking for in a pet?</legend>
                             <div class="checkboxes-options">
                                 <input type="checkbox" id="pet_quality1" name="pet_quality1" value="1">
                                 <label for="pet_quality1">Playful</label>
@@ -193,8 +187,8 @@ function errorAttributes($field)
                     </div>
 
                     <div class="checkboxes">
-                        <fieldset>
-                            <h4>3. How many companions are you looking to adopt?</h4>
+                        <fieldset class="section2">
+                            <legend>3. How many companions are you looking to adopt?</legend>
                                 <div class="checkboxes-options">
                                     <input type="checkbox" id="pet_adopt1" name="pet_adopt1" value="1">
                                     <label for="pet_adopt1">One</label>
@@ -299,15 +293,13 @@ function errorAttributes($field)
 
                     <div class="form-group">
                         <label for="pet_color">3. Do you have a preferred colour for fur, coat, feather, etc.?</label>
-                        <input type="color" id="pet_color" name="pet_color" value="#333" required>
+                        <input type="color" id="pet_color" name="pet_color" value="#333333" required>
                     </div>
                 </section>
 
-                <button type="submit">Send</button>
+                <button class="col-span-full" type="submit">Submit Adoption Application</button>
             </form>
         </section>
     </main>
-
-    <script src="main.js></script>
     </body>
 </html>
