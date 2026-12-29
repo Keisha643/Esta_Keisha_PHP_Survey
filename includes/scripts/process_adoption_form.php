@@ -2,9 +2,20 @@
 
 session_start();
 
+//This is where your helper functions would go, 
+// inside the helpers.php file.
+require_once __DIR__ . '/../helpers.php';
+
+// It only accept POST requests.
+$requestType = $_SERVER['REQUEST_METHOD'];
+
+if ($requestType !== 'POST') {
+    http_response_code(500);
+    exit('Must be a POST request!');
+}
 
 // This retrieves submitted data forms.
-$data = $_POST;
+$formInput = $_POST;
 
 
 // Stores validation errors.
@@ -12,98 +23,58 @@ $errors = [];
 
 
 // SECTION 1: SHORT-TEXT QUESTIONS
-$firstName = $data['firstName'];
-if (strlen($firstName) < 3) {
-    $errors[] = 'First name must be at least 3 characters';
-}
-if (empty($firstName)) {
-    $errors[] = 'First name cannot be empty';
+if (empty($forInput['firstName'])) {
+    $errors['firstName'] = 'First Name must be filled out!';
+} elseif (strlen($formInput['firstName']) < 3 || strlen($formInput['firstName']) > 15) {
+    $errors['firstName'] = 'First Name must be between 2 and 15 characters.';
 }
 
-$lastName = $data['lastName'];
-if (strlen($lastName) < 3) {
-    $errors[] = 'Last name must be at least 3 characters';
-}
-if (empty($lastName)) {
-    $errors[] = 'Last name cannot be empty';
-}
-
-$email = $data['email'];
-if (strlen($email) < 5) {
-    $errors[] = 'Email must be at least 5 characters';
-}
-if (empty($email)) {
-    $errors[] = 'Email cannot be empty';
-}
-
-$phone = $data['phone'];
-if (strlen($phone) < 7) {
-    $errors[] = 'Phone must be at least 7 characters';
-} 
-if (empty($phone)) {
-    $errors[] = 'Phone cannot be empty';
+if (empty($forInput['lastName'])) {
+    $errors['lastName'] = 'Last Name must be filled out!';
+} elseif (strlen($formInput['lastName']) < 3 || strlen($formInput['lastName']) > 15) {
+    $errors['lastName'] = 'Last Name must be between 2 and 15 characters.';
 }
 
 
-// SECTION 5: ATYPICAL FIELDS
-$meetingDate = trim($data['meeting_date'] ?? '');
+// $_SESSION is a special array variable that persists between pages if session_start()
+// is called at the top of the page
+$_SESSION['form_errors'] = $errors;
 
-if ($meetingDate === '') {
-    $errors['meeting_date'] = 'Please select a meeting date.';
-} else {
-    $date = DateTime::createFromFormat('!Y-m-d', $meetingDate);
+if (count($errors) === 0) {
+    $to = 'name@email.com';
+    $subject = 'New Adoption Request';
+    
+    $message = '';
+    $message .= '<h1>New Adoption Request</h1>';
+    $message .= '<ul>';
+    $message .= '<li>First Name: ' . $firstName . '</li>';
+    $message .= '<li>Last Name:' . $lastName . '</li>';
+    $message .= '<li>Email: ' . $email . '</li>';
+    $message .= "Country: " . $country . "\n";
+    $message .= "City: " . $city . "\n";
+    $message .= "Occupation: " . $occupation . "\n";
+    $message .= "Phone: " . $phone . "\n";
+    $message .= "Meeting Date: " . $meetingDate . "\n";
 
-    if (!$date || $date->format('Y-m-d') !== $meetingDate) {
-        $errors['meeting_date'] = 'Please enter a valid date.';
-    } elseif ($meetingDate < date('Y-m-d')) {
-        $errors['meeting_date'] = 'Please select today or a future date.';
+    // On local setups (MAMP/WAMP, etc.), mail() typically does NOT actually
+    // send email; because this requires a local mail server to be set up.
+    // WAMP / MAMP DO NOT include a local mail server;
+    // Hosting servers will typically include a mail server, allowing this method to work!
+    $mailSent = mail($to, $subject, $message);
+
+    $_SESSION['success'] = $mailSent;
+
+     if ($mailSent) {
+        $_SESSION['formMessage'] =
+            'Your adoption application was submitted successfully.';
+    } else {
+        $_SESSION['formMessage'] =
+            'Your application passed validation, but the email could not be sent.';
     }
 }
 
 
-$phone = trim($data['phone'] ?? '');
-
-if ($phone === '') {
-    $errors['phone'] = 'Telephone number is required.';
-} elseif (!preg_match('/^[0-9()+.\s-]+$/', $phone)) {
-    $errors['phone'] = 'Please enter a valid telephone number.';
-} else {
-    $phoneDigits = preg_replace('/\D/', '', $phone);
-
-    if (strlen($phoneDigits) < 10 || strlen($phoneDigits) > 15) {
-        $errors['phone'] = 'Telephone number must contain 10 to 15 digits.';
-    }
-}
-
-
-$petColor = trim($data['pet_color'] ?? '');
-
-if ($petColor === '') {
-    $errors['pet_color'] = 'Please select a colour.';
-} elseif (!preg_match('/^#[0-9a-fA-F]{6}$/', $petColor)) {
-    $errors['pet_color'] = 'Please select a valid colour.';
-}
-
-
-$_SESSION['old'] = $data;
-
-if (count($errors) > 0) {
-
-    $_SESSION['errors'] = $errors;
-
-    $_SESSION['formMessage'] =
-        'Please correct the highlighted questions before submitting.';
-
-    header('Location: ../../index.php');
-    exit;
-}
-
-
-// The email functionality will be added here.
-// This does not mark the submission successful until the email
-// has actually been sent.
-$_SESSION['formMessage'] =
-    'Your answers passed validation. Email submission is not configured yet.';
-
+// The header() sets a header in the response.
+// The "Location:" header causes 
+// the browser to redirect.
 header('Location: ../../index.php');
-exit;

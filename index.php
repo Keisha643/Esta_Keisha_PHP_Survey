@@ -1,66 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 session_start();
 
 // It retrieves validation errors and previous answers.
-$errors = $_SESSION['errors'] ?? [];
-$old = $_SESSION['old'] ?? [];
+$errors = $_SESSION['form_errors'] ?? [];
 
-// It will retrieve submission messages.
-$success = $_SESSION['success'] ?? false;
-$formMessage = $_SESSION['formMessage'] ?? '';
-
-// This clears session messages after retrieving them.
-unset(
-    $_SESSION['errors'],
-    $_SESSION['old'],
-    $_SESSION['success'],
-    $_SESSION['formMessage']
-);
-
-// It helps escape submitted values before displaying them.
-function escape($value)
-{
-    return htmlspecialchars(
-        (string) $value,
-        ENT_QUOTES,
-        'UTF-8'
-    );
-}
-
-// This retrieves previous answers.
-function oldValue($field)
-{
-    global $old;
-
-    $value = $old[$field] ?? '';
-
-    return escape(is_string($value) ? $value : '');
-}
-
-// It displays errors beneath individual questions.
-function showError($field)
-{
-    global $errors;
-
-    if (isset($errors[$field])) {
-        echo '<p class="error-message" id="' . escape($field) . '-error">';
-        echo escape($errors[$field]);
-        echo '</p>';
-    }
-}
-
-// It adds accessibility attributes to invalid fields.
-function errorAttributes($field)
-{
-    global $errors;
-
-    if (isset($errors[$field])) {
-        echo 'aria-invalid="true" aria-describedby="' . escape($field) . '-error"';
-    }
-}
-
+// It resets errors on refresh.
+$_SESSION['form_errors'] = [];
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -84,53 +34,67 @@ function errorAttributes($field)
             <h2 id="survey-heading">Meet These Adorable Creatures!</h2>
             <p class="survey-introduction">Before that, tell us a little about yourself and the type of pet you're hoping to adopt.</p>
             <form action="includes/scripts/process_adoption_form.php" method="POST">
-                <?php if (!empty($errors)): ?>
-                    <div class="form-message" role="alert">
-                        <p>Please correct the highlighted fields before submitting.</p>
-                    </div>
-                <?php endif; ?>
 
 
                 <!-- SECTION 1: SHORT-TEXT QUESTIONS -->
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
+                    <?php 
+                        if (array_key_exists('firstName', $errors)) {
+                            echo '<p style="color:red">' . $errors['firstName'] . '</p>';
+                        }
+                    ?>
                     <label for="firstName">What is your First Name?</label>
-                    <input id="firstName" name="firstName" type="text" minlength="3" maxlength="15" value="<?php echo oldValue('firstName'); ?>" required <?php errorAttributes('firstName'); ?>>
-
-                    <?php showError('firstName'); ?>
+                    <input id="firstName" name="firstName" type="text" maxlength="50" required>
                 </div>
 
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
+                    <?php 
+                        if (array_key_exists('lastName', $errors)) {
+                            echo '<p style="color:red">' . $errors['lastName'] . '</p>';
+                        }
+                    ?>
                     <label for="lastName">What is your Last Name?</label>
-                    <input id="lastName" name="lastName" type="text" minlength="3" maxlength="15" value="<?php echo oldValue('lastName'); ?>" required <?php errorAttributes('lastName'); ?>>
-
-                    <?php showError('lastName'); ?>
+                    <input id="lastName" name="lastName" type="text" maxlength="50" required>
                 </div>
 
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
+                    <?php 
+                        if (array_key_exists('email', $errors)) {
+                            echo '<p style="color:red">' . $errors['email'] . '</p>';
+                        }
+                    ?>
                     <label for="email">What is your Email Address?</label>
-                    <input id="email" name="email" type="email" minlength="5" maxlength="100" value="<?php echo oldValue('email'); ?>" required <?php errorAttributes('email'); ?>>
-
-                    <?php showError('email'); ?>
+                    <input id="email" name="email" type="email" maxlength="100" required>
                 </div>
 
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
+                    <?php 
+                        if (array_key_exists('country', $errors)) {
+                            echo '<p style="color:red">' . $errors['country'] . '</p>';
+                        }
+                    ?>
                     <label for="country">What Country do you currently live in?</label>
-                    <input id="country" name="country" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('country'); ?>" required <?php errorAttributes('country'); ?>>
-
-                    <?php showError('country'); ?>
+                    <input id="country" name="country" type="text" maxlength="100" required>
                 </div>
 
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
-                    <label for="city">In which City do you live in?</label>
-                    <input id="city" name="city" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('city'); ?>" required <?php errorAttributes('city'); ?>>
-
+                    <?php 
+                        if (array_key_exists('city', $errors)) {
+                            echo '<p style="color:red">' . $errors['city'] . '</p>';
+                        }
+                    ?>
+                    <label for="city">In which City do you currently live in?</label>
+                    <input id="city" name="city" type="text" maxlength="100" required>
                 </div>
 
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
-                    <label for="occupation">What is your Occupation?</label>
-                    <input id="occupation" name="occupation" type="text" minlength="2" maxlength="100" value="<?php echo oldValue('occupation'); ?>" required <?php errorAttributes('occupation'); ?>>
-
-                    <?php showError('occupation'); ?>
+                    <?php 
+                        if (array_key_exists('occupation', $errors)) {
+                            echo '<p style="color:red">' . $errors['occupation'] . '</p>';
+                        }
+                    ?>
+                    <label for="occupation">What is your Occupation/Job?</label>
+                    <input id="occupation" name="occupation" type="text" maxlength="100" required>
                 </div>
 
 
