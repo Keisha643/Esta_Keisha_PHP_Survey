@@ -21,6 +21,7 @@ $formInput = $_POST;
 // Stores validation errors.
 $errors = [];
 
+
 // Retrieve submitted values for the email.
 $firstName = $formInput['firstName'] ?? '';
 $lastName = $formInput['lastName'] ?? '';
@@ -33,49 +34,49 @@ $meetingDate = $formInput['meeting_date'] ?? '';
 
 
 // SECTION 1: SHORT-TEXT QUESTIONS
-if (empty($formInput['firstName'])) {
+if (!checkRequired($firstName)) {
     $errors['firstName'] = 'First Name must be filled out!';
-} elseif (strlen($formInput['firstName']) < 3 || strlen($formInput['firstName']) > 50) {
+} elseif (!checkLength($firstName, 3, 50)) {
     $errors['firstName'] = 'First Name must be between 2 and 15 characters.';
 }
 
-if (empty($formInput['lastName'])) {
+if (!checkRequired($lastName)) {
     $errors['lastName'] = 'Last Name must be filled out!';
-} elseif (strlen($formInput['lastName']) < 3 || strlen($formInput['lastName']) > 50) {
+} elseif (!checkLength($firstName, 3, 50)) {
     $errors['lastName'] = 'Last Name must be between 2 and 15 characters.';
 }
 
-if (empty($formInput['email'])) {
+if (!checkEmail($email)) {
     $errors['email'] = 'Email must be filled out!';
 } elseif (strlen($formInput['email']) < 5 || strlen($formInput['email']) > 100) {
     $errors['email'] = 'Email must be between 5 and 100 characters.';
 }
 
-if (empty($formInput['country'])) {
+if (!checkRequired($country)) {
     $errors['country'] = 'Must pick a Country!';
 } elseif (strlen($formInput['country']) < 2 || strlen($formInput['country']) > 100) {
     $errors['country'] = 'Country must be between 2 and 100 characters.';
 }
 
-if (empty($formInput['city'])) {
+if (!checkRequired($city)) {
     $errors['city'] = 'Must pick a City!';
 } elseif (strlen($formInput['city']) < 2 || strlen($formInput['city']) > 100) {
     $errors['city'] = 'City must be between 2 and 100 characters.';
 }
 
-if (empty($formInput['occupation'])) {
+if (!checkRequired($occupation)) {
     $errors['occupation'] = 'Must pick an Occupation!';
 } elseif (strlen($formInput['occupation']) < 2 || strlen($formInput['occupation']) > 100) {
     $errors['occupation'] = 'Occupation must be between 2 and 100 characters.';
 }
 
-if (empty($formInput['phone'])) {
+if (!checkPhone($phone)) {
     $errors['phone'] = 'Phone must be filled out!';
-} elseif (strlen($formInput['phone']) < 2 || strlen($formInput['phone']) > 100) {
+} elseif (strlen($formInput['phone']) < 7 || strlen($formInput['phone']) > 15) {
     $errors['phone'] = 'Phone must have at least 7 characters.';
 }
 
-if (empty($formInput['meetingDate'])) {
+if (!checkRequired($meetingDate)) {
     $errors['meetingDate'] = 'Date must be filled out!';
 } elseif (strlen($formInput['meetingDate']) < 2 || strlen($formInput['meetingDate']) > 100) {
     $errors['meetingDate'] = 'Must choose either Today or a Date.';
