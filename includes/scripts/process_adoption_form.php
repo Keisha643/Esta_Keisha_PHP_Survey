@@ -21,18 +21,64 @@ $formInput = $_POST;
 // Stores validation errors.
 $errors = [];
 
+// Retrieve submitted values for the email.
+$firstName = $formInput['firstName'] ?? '';
+$lastName = $formInput['lastName'] ?? '';
+$email = $formInput['email'] ?? '';
+$country = $formInput['country'] ?? '';
+$city = $formInput['city'] ?? '';
+$occupation = $formInput['occupation'] ?? '';
+$phone = $formInput['phone'] ?? '';
+$meetingDate = $formInput['meeting_date'] ?? '';
+
 
 // SECTION 1: SHORT-TEXT QUESTIONS
-if (empty($forInput['firstName'])) {
+if (empty($formInput['firstName'])) {
     $errors['firstName'] = 'First Name must be filled out!';
-} elseif (strlen($formInput['firstName']) < 3 || strlen($formInput['firstName']) > 15) {
+} elseif (strlen($formInput['firstName']) < 3 || strlen($formInput['firstName']) > 50) {
     $errors['firstName'] = 'First Name must be between 2 and 15 characters.';
 }
 
-if (empty($forInput['lastName'])) {
+if (empty($formInput['lastName'])) {
     $errors['lastName'] = 'Last Name must be filled out!';
-} elseif (strlen($formInput['lastName']) < 3 || strlen($formInput['lastName']) > 15) {
+} elseif (strlen($formInput['lastName']) < 3 || strlen($formInput['lastName']) > 50) {
     $errors['lastName'] = 'Last Name must be between 2 and 15 characters.';
+}
+
+if (empty($formInput['email'])) {
+    $errors['email'] = 'Email must be filled out!';
+} elseif (strlen($formInput['email']) < 5 || strlen($formInput['email']) > 100) {
+    $errors['email'] = 'Email must be between 5 and 100 characters.';
+}
+
+if (empty($formInput['country'])) {
+    $errors['country'] = 'Must pick a Country!';
+} elseif (strlen($formInput['country']) < 2 || strlen($formInput['country']) > 100) {
+    $errors['country'] = 'Country must be between 2 and 100 characters.';
+}
+
+if (empty($formInput['city'])) {
+    $errors['city'] = 'Must pick a City!';
+} elseif (strlen($formInput['city']) < 2 || strlen($formInput['city']) > 100) {
+    $errors['city'] = 'City must be between 2 and 100 characters.';
+}
+
+if (empty($formInput['occupation'])) {
+    $errors['occupation'] = 'Must pick an Occupation!';
+} elseif (strlen($formInput['occupation']) < 2 || strlen($formInput['occupation']) > 100) {
+    $errors['occupation'] = 'Occupation must be between 2 and 100 characters.';
+}
+
+if (empty($formInput['phone'])) {
+    $errors['phone'] = 'Phone must be filled out!';
+} elseif (strlen($formInput['phone']) < 2 || strlen($formInput['phone']) > 100) {
+    $errors['phone'] = 'Phone must have at least 7 characters.';
+}
+
+if (empty($formInput['meetingDate'])) {
+    $errors['meetingDate'] = 'Date must be filled out!';
+} elseif (strlen($formInput['meetingDate']) < 2 || strlen($formInput['meetingDate']) > 100) {
+    $errors['meetingDate'] = 'Must choose either Today or a Date.';
 }
 
 
@@ -41,7 +87,7 @@ if (empty($forInput['lastName'])) {
 $_SESSION['form_errors'] = $errors;
 
 if (count($errors) === 0) {
-    $to = 'name@email.com';
+    $to = 'anyname@email.com';
     $subject = 'New Adoption Request';
     
     $message = '';
@@ -55,6 +101,7 @@ if (count($errors) === 0) {
     $message .= "Occupation: " . $occupation . "\n";
     $message .= "Phone: " . $phone . "\n";
     $message .= "Meeting Date: " . $meetingDate . "\n";
+    $message .= '</ul>';
 
     // On local setups (MAMP/WAMP, etc.), mail() typically does NOT actually
     // send email; because this requires a local mail server to be set up.
