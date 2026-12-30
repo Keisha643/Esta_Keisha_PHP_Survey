@@ -126,8 +126,15 @@ $petCompanion = $formInput['companions'] ?? [];
 
 $petCompanions = ['One', 'Two', 'Three'];
 
-if (!checkOption($petCompanion, $petCompanions)) {
+if (!is_array($petCompanion) || empty($petCompanion)) {
     $errors['companions'] = 'Please select how many companions you want to adopt.';
+} else {
+    foreach ($petCompanion as $companion) {
+        if (!in_array($companion, $petCompanions, true)) {
+            $errors['companions'] = 'Please select a valid number of companions.';
+            break;
+        }
+    }
 }
 
 

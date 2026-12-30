@@ -170,13 +170,13 @@ $_SESSION['form_errors'] = [];
                                 <?php endif; ?>
 
                                 <div class="checkboxes-options">
-                                    <input type="checkbox" id="pet_adopt1" name="companions" value="One">
+                                    <input type="checkbox" id="pet_adopt1" name="companions[]" value="One">
                                     <label for="pet_adopt1">One</label>
 
-                                    <input type="checkbox" id="pet_adopt2" name="companions" value="Two">
+                                    <input type="checkbox" id="pet_adopt2" name="companions[]" value="Two">
                                     <label for="pet_adopt2">Two</label>
 
-                                    <input type="checkbox" id="pet_adopt3" name="companions" value="Three">
+                                    <input type="checkbox" id="pet_adopt3" name="companions[]" value="Three">
                                     <label for="pet_adopt3">Three</label>
                                 </div>
                         </fieldset>
