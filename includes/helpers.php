@@ -30,6 +30,15 @@ function checkEmail($email) {
     return true;
 }
 
+// It checks whether an option is valid.
+function checkOption($value, $allowedOptions) {
+    if (!in_array($value, $allowedOptions, true)) {
+        return false;
+    }
+
+    return true;
+}
+
 
 // ATYPICAL FIELDS
 
