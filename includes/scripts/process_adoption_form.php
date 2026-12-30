@@ -12,7 +12,7 @@ require_once __DIR__ . '/../helpers.php';
 $requestType = $_SERVER['REQUEST_METHOD'];
 
 if ($requestType !== 'POST') {
-    http_response_code(500);
+    http_response_code(405);
     exit('Must be a POST request!');
 }
 
@@ -64,21 +64,21 @@ if (!checkRequired($email)) {
 // COUNTRY
 if (!checkRequired($country)) {
     $errors['country'] = 'Must pick a Country!';
-} elseif (strlen($formInput['country']) < 2 || strlen($formInput['country']) > 100) {
+} elseif (!checkLength($country, 2, 100)) {
     $errors['country'] = 'Country must be between 2 and 100 characters.';
 }
 
 // CITY
 if (!checkRequired($city)) {
     $errors['city'] = 'Must pick a City!';
-} elseif (strlen($formInput['city']) < 2 || strlen($formInput['city']) > 100) {
+} elseif (!checkLength($city, 2, 100)) {
     $errors['city'] = 'City must be between 2 and 100 characters.';
 }
 
 // OCCUPATION
 if (!checkRequired($occupation)) {
     $errors['occupation'] = 'Must pick an Occupation!';
-} elseif (strlen($formInput['occupation']) < 2 || strlen($formInput['occupation']) > 100) {
+} elseif (!checkLength($occupation, 2, 100)) {
     $errors['occupation'] = 'Occupation must be between 2 and 100 characters.';
 }
 
@@ -126,15 +126,8 @@ $petCompanion = $formInput['companions'] ?? [];
 
 $petCompanions = ['One', 'Two', 'Three'];
 
-if (!is_array($petCompanion) || empty($petCompanion)) {
-    $errors['companions'] = 'Please select at least one number.';
-} else {
-    foreach ($petCompanion as $companions) {
-        if (!in_array($companions, $petCompanions, true)) {
-            $errors['companions'] = 'Please select at least a number from the list.';
-            break;
-        }
-    }
+if (!checkOption($petCompanion, $petCompanions)) {
+    $errors['companions'] = 'Please select how many companions you want to adopt.';
 }
 
 
@@ -254,3 +247,4 @@ if (count($errors) === 0) {
 // The "Location:" header causes 
 // the browser to redirect.
 header('Location: ../../index.php');
+exit;

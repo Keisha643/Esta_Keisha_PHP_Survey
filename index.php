@@ -109,25 +109,27 @@ $_SESSION['form_errors'] = [];
                         <fieldset class="section2">
                             <legend>1. What type of animal do you prefer as a companion?</legend>
                                 <?php if (isset($errors['pets'])): ?>
-                                    <p style="color:red"><?= $errors['pets'] ?></p>
+                                    <p class="error">
+                                        <?php echo htmlspecialchars($errors['pets'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </p>
                                 <?php endif; ?>
                             <div class="checkboxes-options">
-                                <input type="checkbox" id="pet1" name="pet1" value="1">
+                                <input type="checkbox" id="pet1" name="pets[]" value="Hamster">
                                 <label for="pet1">Hamster</label>
 
-                                <input type="checkbox" id="pet2" name="pet2" value="2">
+                                <input type="checkbox" id="pet2" name="pets[]" value="Fish">
                                 <label for="pet2">Fish</label>
 
-                                <input type="checkbox" id="pet3" name="pet3" value="3">
+                                <input type="checkbox" id="pet3" name="pets[]" value="Bird">
                                 <label for="pet3">Bird</label>
 
-                                <input type="checkbox" id="pet4" name="pet4" value="4">
+                                <input type="checkbox" id="pet4" name="pets[]" value="Dog">
                                 <label for="pet4">Dog</label>
 
-                                <input type="checkbox" id="pet5" name="pet5" value="5">
+                                <input type="checkbox" id="pet5" name="pets[]" value="Cat">
                                 <label for="pet5">Cat</label>
 
-                                <input type="checkbox" id="pet6" name="pet6" value="6">
+                                <input type="checkbox" id="pet6" name="pets[]" value="Turtle">
                                 <label for="pet6">Turtle</label>
                             </div>
                         </fieldset>
@@ -137,20 +139,22 @@ $_SESSION['form_errors'] = [];
                         <fieldset class="section2">
                             <legend>2. What qualities are you looking for in a pet?</legend>
                                 <?php if (isset($errors['qualities'])): ?>
-                                    <p style="color:red"><?= $errors['qualities'] ?></p>
+                                    <p class="error">
+                                        <?php echo htmlspecialchars($errors['qualities'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </p>
                                 <?php endif; ?>
 
                             <div class="checkboxes-options">
-                                <input type="checkbox" id="pet_quality1" name="pet_quality1" value="1">
+                                <input type="checkbox" id="pet_quality1" name="qualities[]" value="Playful">
                                 <label for="pet_quality1">Playful</label>
 
-                                <input type="checkbox" id="pet_quality2" name="pet_quality2" value="2">
+                                <input type="checkbox" id="pet_quality2" name="qualities[]" value="Calm">
                                 <label for="pet_quality2">Calm</label>
 
-                                <input type="checkbox" id="pet_quality3" name="pet_quality3" value="3">
+                                <input type="checkbox" id="pet_quality3" name="qualities[]" value="Affectionate">
                                 <label for="pet_quality3">Affectionate</label>
 
-                                <input type="checkbox" id="pet_quality4" name="pet_quality4" value="4">
+                                <input type="checkbox" id="pet_quality4" name="qualities[]" value="Independent">
                                 <label for="pet_quality4">Independent</label>
                             </div>
                         </fieldset>
@@ -160,17 +164,19 @@ $_SESSION['form_errors'] = [];
                         <fieldset class="section2">
                             <legend>3. How many companions are you looking to adopt?</legend>
                                 <?php if (isset($errors['companions'])): ?>
-                                    <p style="color:red"><?= $errors['companions'] ?></p>
+                                    <p class="error">
+                                        <?php echo htmlspecialchars($errors['companions'], ENT_QUOTES, 'UTF-8'); ?>
+                                    </p>
                                 <?php endif; ?>
 
                                 <div class="checkboxes-options">
-                                    <input type="checkbox" id="pet_adopt1" name="pet_adopt1" value="1">
+                                    <input type="checkbox" id="pet_adopt1" name="companions" value="One">
                                     <label for="pet_adopt1">One</label>
 
-                                    <input type="checkbox" id="pet_adopt2" name="pet_adopt2" value="2">
+                                    <input type="checkbox" id="pet_adopt2" name="companions" value="Two">
                                     <label for="pet_adopt2">Two</label>
 
-                                    <input type="checkbox" id="pet_adopt3" name="pet_adopt3" value="3">
+                                    <input type="checkbox" id="pet_adopt3" name="companions" value="Three">
                                     <label for="pet_adopt3">Three</label>
                                 </div>
                         </fieldset>
@@ -189,12 +195,26 @@ $_SESSION['form_errors'] = [];
                             <label for="why_adopt">Why would you like to adopt?</label>
 
                         <textarea id="why_adopt" name="why_adopt" required></textarea>
+                        <?php
+                            if (array_key_exists('why_adopt', $errors)) {
+                                echo '<p class="error">' .
+                                    htmlspecialchars($errors['why_adopt'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="long-questions col-span-full m-col-span-12 l-col-span-12">
                             <label for="prev_exp">What was your experience with your previous pet or animal that made you want to get a pet?</label>
 
                         <textarea id="prev_exp" name="prev_exp" required></textarea>
+                        <?php
+                            if (array_key_exists('prev_exp', $errors)) {
+                                echo '<p class="error">' .
+                                    htmlspecialchars($errors['prev_exp'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
                 </section>
 
