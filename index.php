@@ -33,14 +33,14 @@ $_SESSION['form_errors'] = [];
         <section class="survey-section col-span-full m-col-start-2 m-col-end-12 l-col-start-2 l-col-end-12 xl-col-start-2 xl-col-end-12" aria-labelledby="survey-heading">
             <h2 id="survey-heading">Meet These Adorable Creatures!</h2>
             <p class="survey-introduction">Before that, tell us a little about yourself and the type of pet you're hoping to adopt.</p>
-            <form action="includes/scripts/process_adoption_form.php" method="POST">
+            <form action="includes/scripts/process_adoption_form.php" method="POST" novalidate>
 
 
                 <!-- SECTION 1: SHORT-TEXT QUESTIONS -->
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('firstName', $errors)) {
-                            echo '<p style="color:red">' . $errors['firstName'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['firstName'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="firstName">What is your First Name?</label>
@@ -50,7 +50,7 @@ $_SESSION['form_errors'] = [];
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('lastName', $errors)) {
-                            echo '<p style="color:red">' . $errors['lastName'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['lastName'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="lastName">What is your Last Name?</label>
@@ -60,7 +60,7 @@ $_SESSION['form_errors'] = [];
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('email', $errors)) {
-                            echo '<p style="color:red">' . $errors['email'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['email'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="email">What is your Email Address?</label>
@@ -70,7 +70,7 @@ $_SESSION['form_errors'] = [];
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('country', $errors)) {
-                            echo '<p style="color:red">' . $errors['country'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['country'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="country">What Country do you currently live in?</label>
@@ -80,7 +80,7 @@ $_SESSION['form_errors'] = [];
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('city', $errors)) {
-                            echo '<p style="color:red">' . $errors['city'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['city'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="city">In which City do you currently live in?</label>
@@ -90,7 +90,7 @@ $_SESSION['form_errors'] = [];
                 <div class="short-text col-span-full m-col-span-6 l-col-span-6 xl-col-span-6">
                     <?php 
                         if (array_key_exists('occupation', $errors)) {
-                            echo '<p style="color:red">' . $errors['occupation'] . '</p>';
+                            echo '<p class="error">' . htmlspecialchars($errors['occupation'], ENT_QUOTES, 'UTF-8') . '</p>';
                         }
                     ?>
                     <label for="occupation">What is your Occupation/Job?</label>
@@ -108,7 +108,9 @@ $_SESSION['form_errors'] = [];
                     <div class="checkboxes col-span-full m-col-span-12 l-col-span-12">
                         <fieldset class="section2">
                             <legend>1. What type of animal do you prefer as a companion?</legend>
-
+                                <?php if (isset($errors['pets'])): ?>
+                                    <p style="color:red"><?= $errors['pets'] ?></p>
+                                <?php endif; ?>
                             <div class="checkboxes-options">
                                 <input type="checkbox" id="pet1" name="pet1" value="1">
                                 <label for="pet1">Hamster</label>
@@ -134,6 +136,10 @@ $_SESSION['form_errors'] = [];
                     <div class="checkboxes col-span-full m-col-span-12 l-col-span-12">
                         <fieldset class="section2">
                             <legend>2. What qualities are you looking for in a pet?</legend>
+                                <?php if (isset($errors['qualities'])): ?>
+                                    <p style="color:red"><?= $errors['qualities'] ?></p>
+                                <?php endif; ?>
+
                             <div class="checkboxes-options">
                                 <input type="checkbox" id="pet_quality1" name="pet_quality1" value="1">
                                 <label for="pet_quality1">Playful</label>
@@ -153,6 +159,10 @@ $_SESSION['form_errors'] = [];
                     <div class="checkboxes col-span-full m-col-span-12 l-col-span-12">
                         <fieldset class="section2">
                             <legend>3. How many companions are you looking to adopt?</legend>
+                                <?php if (isset($errors['companions'])): ?>
+                                    <p style="color:red"><?= $errors['companions'] ?></p>
+                                <?php endif; ?>
+
                                 <div class="checkboxes-options">
                                     <input type="checkbox" id="pet_adopt1" name="pet_adopt1" value="1">
                                     <label for="pet_adopt1">One</label>
@@ -206,6 +216,13 @@ $_SESSION['form_errors'] = [];
                             <option>10-14 hours daily</option>
                             <option>Other</option>
                         </select>
+
+                        <?php
+                            if (array_key_exists('pet_time', $errors)) {
+                                echo '<p class="error">' . htmlspecialchars($errors['pet_time'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="multi-answer col-span-full m-col-span-6 l-col-span-6">
@@ -216,6 +233,13 @@ $_SESSION['form_errors'] = [];
                             <option>Medium</option>
                             <option>Large</option>
                         </select>
+
+                        <?php
+                            if (array_key_exists('pet_size', $errors)) {
+                                echo '<p class="error">' . htmlspecialchars($errors['pet_size'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="multi-answer col-span-full m-col-span-6 l-col-span-6">
@@ -225,15 +249,29 @@ $_SESSION['form_errors'] = [];
                             <option>Yes</option>
                             <option>No</option>
                         </select>
+
+                        <?php
+                            if (array_key_exists('pet_finance', $errors)) {
+                                echo '<p class="error">' . htmlspecialchars($errors['pet_finance'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="multi-answer col-span-full m-col-span-6 l-col-span-6">
-                        <label for="pet_apt">4. Do you live in a apartment/suite/building that allows pets?</label>
+                        <label for="pet_apt">4. Do you live in an apartment/suite/building that allows pets?</label>
                         <select id="pet_apt" name="pet_apt" required>
                             <option></option>
                             <option>Yes, I live in an apartment/suite/building that allows pets.</option>
                             <option>No, I live in an apartment/suite/building that does not allow pets.</option>
                         </select>
+
+                        <?php
+                            if (array_key_exists('pet_apt', $errors)) {
+                                echo '<p class="error">' . htmlspecialchars($errors['pet_apt'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
                 </section>
 
@@ -248,16 +286,37 @@ $_SESSION['form_errors'] = [];
                     <div class="form-group col-span-full m-col-span-6 l-col-span-6">
                         <label for="meeting_date">1. When are you available to set a meeting with your future pet companion?</label>
                         <input type="date" id="meeting_date" name="meeting_date" required>
+
+                        <?php
+                            if (array_key_exists('meeting_date', $errors)) {
+                            echo '<p class="error">' . htmlspecialchars($errors['meeting_date'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="form-group col-span-full m-col-span-6 l-col-span-6">
                         <label for="phone">2. What is your telephone number?</label>
-                        <input type="tel" id="phone" name="phone" placeholder="888-888-8888" required>
+                        <input type="tel" id="phone" name="phone" placeholder="8888888888" required>
+
+                        <?php
+                            if (array_key_exists('phone', $errors)) {
+                            echo '<p class="error">' . htmlspecialchars($errors['phone'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
 
                     <div class="form-group col-span-full m-col-span-6 l-col-span-6">
                         <label for="pet_color">3. Do you have a preferred colour for fur, coat, feather, etc.?</label>
                         <input type="color" id="pet_color" name="pet_color" value="#333333" required>
+
+                        <?php
+                            if (array_key_exists('pet_color', $errors)) {
+                            echo '<p class="error">' . htmlspecialchars($errors['pet_color'], ENT_QUOTES, 'UTF-8') .
+                                    '</p>';
+                            }
+                        ?>
                     </div>
                 </section>
 
